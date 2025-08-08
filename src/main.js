@@ -12,3 +12,9 @@ app.use(createPinia())
 app.use(router)
 
 app.mount('#app')
+
+//测试
+import{getCategory} from "@/apis/testAPI.js";
+getCategory().then(res=>{
+  console.log(res);
+})
