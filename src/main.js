@@ -1,4 +1,4 @@
-import './assets/main.css'
+import '@/styles/common.scss'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -13,8 +13,3 @@ app.use(router)
 
 app.mount('#app')
 
-//测试
-import{getCategory} from "@/apis/testAPI.js";
-getCategory().then(res=>{
-  console.log(res);
-})
