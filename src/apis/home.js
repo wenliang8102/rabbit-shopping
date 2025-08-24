@@ -8,10 +8,12 @@ export function getHotAPI() {
 }
 
 
-export  const getBannerAPI=()=>{
+export  const getBannerAPI=(params={})=>{
+  const { distributionSite='1'}=params
   return httpInstance({
     url:'/home/banner',
-    method:'GET'
+    method:'GET',
+    params:{distributionSite}
   })
 }
 
