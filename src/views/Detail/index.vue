@@ -1,7 +1,8 @@
 <script setup>
 import DetailHot from "@/views/Detail/components/DetailHot.vue";
-import ImageView from "@/components/ImageView/index.vue"
-import {getDetail} from "@/apis/dedtail.js";
+import XtxSku from "@/components/XtxSku/index.vue";
+
+import {getDetail} from "@/apis/detail.js";
 import {onMounted, ref} from "vue";
 import {useRoute} from "vue-router";
 
@@ -14,6 +15,9 @@ const getGoods=async ()=>{
 onMounted(()=>{
   getGoods()
 })
+const skuChange=(sku)=>{
+  console.log(sku);
+}
 </script>
 
 <template>
@@ -35,7 +39,7 @@ onMounted(()=>{
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <ImageView />
+              <XtxImageView :image-list="goods.mainPictures"/>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -55,7 +59,7 @@ onMounted(()=>{
                 </li>
                 <li>
                   <p>品牌信息</p>
-                  <p>{{ goods.brand.name }}</p>
+                  <p>{{ goods.brand?.name || '暂无品牌' }}</p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                 </li>
               </ul>
@@ -84,7 +88,7 @@ onMounted(()=>{
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="goods" @change="skuChange"/>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->

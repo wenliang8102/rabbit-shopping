@@ -1,5 +1,5 @@
 <script setup>
-import {getHotGoodsAPI} from "@/apis/dedtail.js";
+import {getHotGoodsAPI} from "@/apis/detail.js";
 import {onMounted, ref,computed} from "vue";
 import {useRoute} from "vue-router";
 
