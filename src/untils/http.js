@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { ElMessage } from 'element-plus'
-import {useUserStore} from "@/stores/user.js";
+import {useUserStore} from "@/stores/userStore.js";
 import 'element-plus/theme-chalk/el-message.css'
 import router from "@/router/index.js";
 
